@@ -15,6 +15,11 @@ public class Main {
     public static void main(String[] args) throws SQLException {
         try (Connection connection = openConnection()) {
             importMoviesFromRemoteIfNecessary(connection);
+
+            WebService webService = new WebService(new DatabaseStore(connection));
+            webService.start();
+            System.out.println("Inicio del Web Service");
+
             Stream<Movie> movies = new DatabaseStore(connection).movies()
                     .filter(m -> m.year() > 1900)
                     .filter(m -> m.year() < 2025);
